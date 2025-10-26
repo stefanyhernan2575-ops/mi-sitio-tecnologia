@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Realidad Virtual — Proyecto Estefany Esmeralda Hernández Martínez 🌸</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #fff7fb;
+      --bg-2: #fdeef8;
+      --accent-1: #ff6fa3; /* rosa vivo */
+      --accent-2: #b87de7; /* lila */
+      --muted: #6b6b72;
+      --card-bg: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.6);
+      --radius: 16px;
+    }
+
+    /* Reseteo y base */
+    *{box-sizing: border-box}
+    html {scroll-behavior: smooth;}
+    body{
+      margin:0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color:#2d2d33;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Contenedor */
+    .container{
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 28px;
+    }
+
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+
+    .logo{
+      width:86px;
+      height:86px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(255,111,153,0.12), rgba(184,125,231,0.12));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 8px 20px rgba(184,125,231,0.08);
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .logo img{
+      width:70px;
+      height:70px;
+      object-fit:cover;
+      border-radius:12px;
+    }
+
+    h1{
+      margin:0;
+      font-family: "Lobster", cursive;
+      font-size:34px;
+      color: var(--accent-2);
+      letter-spacing:0.6px;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+    }
+
+    .subtitle{
+      font-size:0.95rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    nav.toc{
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+      padding:12px;
+      border-radius:12px;
+      box-shadow: 0 8px 20px rgba(184,125,231,0.06);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    nav.toc a{
+      text-decoration:none;
+      color: #6b2e66;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:0.9rem;
+      transition: all .18s ease;
+      border:1px solid transparent;
+      background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+    }
+    nav.toc a:hover{
+      transform:translateY(-3px);
+      box-shadow: 0 8px 18px rgba(184,125,231,0.12);
+      border-color: rgba(184,125,231,0.25);
+    }
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:28px;
+      margin-top:22px;
+    }
+
+    /* Carta principal */
+    article.card{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: 0 12px 30px rgba(11,7,24,0.06);
+      border: 1px solid rgba(184,125,231,0.06);
+    }
+
+    article.card h2{
+      color: #4b1c57;
+      margin-top:6px;
+      margin-bottom:10px;
+      font-size:1.5rem;
+    }
+
+    article.card p{
+      color:#333;
+      margin-bottom:14px;
+    }
+
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:16px;
+    }
+
+    .hero .hero-text{
+      flex:1;
+    }
+
+    .hero img{
+      width:220px;
+      height:140px;
+      object-fit:cover;
+      border-radius:12px;
+      box-shadow: 0 8px 22px rgba(184,125,231,0.12);
+      border: 6px solid rgba(255,255,255,0.6);
+    }
+
+    /* Cards de info */
+    .info-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .info-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(184,125,231,0.06);
+      box-shadow: 0 6px 14px rgba(11,7,24,0.04);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .info-card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(184,125,231,0.12);
+    }
+    .info-card h3{
+      margin:0 0 8px 0;
+      color: #6d2a6e;
+      font-size:1.05rem;
+    }
+    .info-card p{margin:0;color:#444;font-size:0.95rem;}
+
+    /* Sidebar */
+    aside.sidebar{
+      position:relative;
+      top:0;
+      align-self:start;
+      background: rgba(255,255,255,0.85);
+      border-radius:12px;
+      padding:14px;
+      border:1px solid rgba(184,125,231,0.06);
+      box-shadow: 0 10px 26px rgba(184,125,231,0.06);
+    }
+
+    .sidebar h4{margin:6px 0 10px 0;color:#5b2a60}
+    .sidebar .mini{
+      font-size:0.95rem;color:#555;margin-bottom:12px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:white;
+      font-weight:700;
+      box-shadow: 0 8px 20px rgba(184,125,231,0.14);
+      margin-bottom:8px;
+      font-size:0.9rem;
+    }
+
+    /* Listas y detalles */
+    ul.clean{padding-left:18px}
+    .pro-con{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .pill{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background: linear-gradient(180deg,#fff,#fff);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(184,125,231,0.08);
+      color:#51314e;
+      font-weight:600;
+    }
+
+    /* Botones */
+    .cta{
+      display:inline-block;
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:white;
+      padding:12px 18px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 12px 30px rgba(184,125,231,0.14);
+      transition: transform .18s ease, opacity .18s;
+    }
+    .cta:hover{transform: translateY(-4px); opacity:0.98}
+
+    /* Volver arriba */
+    #toTop{
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width:56px;
+      height:56px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg,var(--accent-1),var(--accent-2));
+      color:white;
+      border:none;
+      box-shadow:0 18px 40px rgba(184,125,231,0.16);
+      cursor:pointer;
+      font-size:20px;
+      z-index:1000;
+      transition: transform .18s;
+    }
+    #toTop:hover{transform:translateY(-6px)}
+
+    /* Pie de página */
+    footer{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+      padding-bottom:40px;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      main{grid-template-columns: 1fr;}
+      .hero img{display:none}
+      nav.toc{justify-content:center}
+    }
+
+    /* Micro animaciones */
+    .fade-in { animation: fadeUp .7s ease both; }
+    @keyframes fadeUp { from{ opacity:0; transform: translateY(8px)} to{opacity:1; transform:none} }
+
+    /* Estilo para blockquote */
+    blockquote{
+      background: linear-gradient(90deg, rgba(184,125,231,0.06), rgba(255,111,153,0.03));
+      border-left:4px solid var(--accent-2);
+      padding:12px 16px;
+      border-radius:8px;
+      color:#4b2a4b;
+      margin:12px 0;
+    }
+
+    /* Table responsive */
+    .table-wrap{overflow:auto;border-radius:12px}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background: rgba(255,255,255,0.9);
+      border-radius:12px;
+      overflow:hidden;
+      font-size:0.95rem;
+    }
+    th, td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(0,0,0,0.05)}
+    th{background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));color:#5b2a60}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <!-- Imagen pequeña como logo -->
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=200&q=60" alt="logo VR">
+        </div>
+        <div>
+          <h1>La Realidad Virtual</h1>
+          <div class="subtitle">Proyecto de Estefany Esmeralda Hernández Martínez 🌸 — Introducción, historia, usos y futuro</div>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Índice de la página">
+        <a href="#definicion">¿Qué es?</a>
+        <a href="#historia">Historia</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#desafios">Desafíos</a>
+        <a href="#futuro">Futuro</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- CONTENIDO PRINCIPAL -->
+      <article class="card fade-in" id="main-card">
+        <div class="hero">
+          <div class="hero-text">
+            <h2 id="definicion">¿Qué es la Realidad Virtual?</h2>
+            <p>
+              La <strong>realidad virtual (RV)</strong> es una tecnología que genera entornos digitales inmersivos —visuales, auditivos y, a veces, táctiles— que simulan la presencia física del usuario en un mundo distinto al entorno real. Se logra mediante dispositivos como visores/ headsets, controladores, sensores y software especializado que reproducen estímulos sensoriales coherentes.
+            </p>
+            <p>
+              La RV permite experimentar situaciones que serían difíciles, peligrosas o costosas en la vida real (por ejemplo, practicar cirugía, simular vuelos, entrenar procedimientos de emergencia o visitar reconstrucciones históricas).
+            </p>
+            <a class="cta" href="#aplicaciones">Ver aplicaciones →</a>
+          </div>
+
+          <img src="https://blog.ineliabenz.com/wp-content/uploads/2023/07/substack-virtual-vs-real.jpg"
+               alt="Persona usando gafas VR" loading="lazy">
+        </div>
+
+        <section id="historia" aria-labelledby="historia-title">
+          <h2 id="historia-title">Historia breve de la Realidad Virtual</h2>
+          <ul class="clean">
+            <li><strong>1950–1960s:</strong> Primeras máquinas y experimentos en simulación (por ejemplo, el Sensorama en los 60).</li>
+            <li><strong>1968:</strong> Ivan Sutherland crea el “Sword of Damocles”, considerado el primer sistema de realidad virtual con pantalla montada en cabeza (HMD).</li>
+            <li><strong>1970–1990s:</strong> Prototipos para simuladores militares y avances en gráficos por computadora; en los 90 hubo intentos comerciales limitados por altos costos.</li>
+            <li><strong>2010s:</strong> Resurgimiento con dispositivos como Oculus Rift, HTC Vive y PlayStation VR; mejoras en hardware, sensores y motores gráficos.</li>
+            <li><strong>2020s:</strong> Expansión hacia uso profesional en salud, educación, industria, y entretenimiento social y cooperativo.</li>
+          </ul>
+
+          <blockquote>
+            «La RV se transformó de curioso experimento académico a herramienta práctica en menos de 20 años, gracias a la miniaturización de sensores y los avances en GPUs.»
+          </blockquote>
+        </section>
+
+        <section id="como-funciona" aria-labelledby="como-funciona-title">
+          <h2 id="como-funciona-title">¿Cómo funciona la Realidad Virtual?</h2>
+
+          <p>
+            Un sistema típico de RV combina tres elementos principales:
+          </p>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>Hardware</h3>
+              <p>Visores (HMD), pantallas estereoscópicas, audífonos, controladores de mano, sensores de posición (cámaras, IMUs) y dispositivos hápticos para retroalimentación táctil.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Software</h3>
+              <p>Motores gráficos (Unity, Unreal), motores físicos, sistemas de seguimiento y aplicaciones específicas que crean el mundo virtual y gestionan interacciones.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Seguimiento y sincronía</h3>
+              <p>Los sensores detectan movimientos de cabeza, manos y cuerpo; el software adapta las imágenes y sonidos en tiempo real para mantener coherencia y reducir el mareo / latencia.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:12px;">
+            La calidad de la experiencia depende de:
+          </p>
+          <ul>
+            <li>Resolución y tasa de refresco del visor (Hz).</li>
+            <li>Precisión y rapidez del seguimiento (latencia baja).</li>
+            <li>Calidad sonora y coherencia entre estímulos sensoriales.</li>
+            <li>Ergonomía del dispositivo y diseño de la experiencia (UX/VR).</li>
+          </ul>
+        </section>
+
+        <section id="aplicaciones" aria-labelledby="aplicaciones-title">
+          <h2 id="aplicaciones-title">Aplicaciones principales</h2>
+
+          <div class="info-grid" style="margin-top:8px;">
+            <div class="info-card">
+              <h3>Medicina</h3>
+              <p>Simuladores de cirugía, rehabilitación motora, tratamiento de fobias mediante exposición controlada y formación médica sin riesgo para pacientes reales.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Educación</h3>
+              <p>Aulas inmersivas, laboratorios virtuales y recorridos históricos que facilitan la comprensión y el aprendizaje experiencial.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Industria y entrenamiento</h3>
+              <p>Entrenamiento seguro para maquinaria, simulaciones de mantenimiento y validación de procesos antes de implementarlos en planta.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Arquitectura y diseño</h3>
+              <p>Visualizar proyectos en escala real, hacer cambios colaborativos en tiempo real y detectar problemas antes de la construcción.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Entretenimiento y social</h3>
+              <p>Videojuegos inmersivos, conciertos virtuales y reuniones sociales en plataformas 3D.</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Investigación y ciencia</h3>
+              <p>Visualización de datos complejos, simulaciones de fenómenos y entornos experimentales controlados.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:12px;">
+            <strong>Ejemplos visuales:</strong>
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=60" alt="Visor VR" style="width:48%;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)">
+            <img src="https://images.unsplash.com/photo-1581091012184-7a16b1b6b9a6?auto=format&fit=crop&w=600&q=60" alt="VR en medicina" style="width:48%;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)">
+          </div>
+        </section>
+
+        <section id="ventajas" aria-labelledby="ventajas-title">
+          <h2 id="ventajas-title">Ventajas y beneficios</h2>
+
+          <ul>
+            <li><strong>Inmersión:</strong> Permite experiencias prácticas que mejoran la retención del aprendizaje.</li>
+            <li><strong>Seguridad:</strong> Simulación de entornos peligrosos sin riesgo real.</li>
+            <li><strong>Accesibilidad:</strong> Posibilidad de visitar lugares remotos o inaccesibles.</li>
+            <li><strong>Experimentación segura:</strong> Pruebas y validaciones previas al despliegue real.</li>
+            <li><strong>Creatividad y entretenimiento:</strong> Nuevas formas de narrativa y ocio.</li>
+          </ul>
+        </section>
+
+        <section id="desafios" aria-labelledby="desafios-title">
+          <h2 id="desafios-title">Desafíos y limitaciones</h2>
+
+          <div class="pro-con">
+            <div class="pill">Costo del hardware</div>
+            <div class="pill">Problemas de interoperabilidad</div>
+            <div class="pill">Cinetosis o mareo (latencia)</div>
+            <div class="pill">Privacidad y seguridad de datos</div>
+            <div class="pill">Necesidad de contenido de calidad</div>
+          </div>
+
+          <p style="margin-top:10px;">
+            Además existen preocupaciones éticas (por ejemplo, efectos psicológicos en exposiciones prolongadas) y técnicas (latencia, resolución, y estandarización entre plataformas).
+          </p>
+
+          <details>
+            <summary style="cursor:pointer;padding:8px 10px;border-radius:8px;border:1px dashed rgba(184,125,231,0.12);background:rgba(255,255,255,0.6);">Ver recomendaciones para mitigar los retos</summary>
+            <ul style="margin-top:10px;">
+              <li>Diseñar experiencias con baja latencia y testeo en usuarios reales.</li>
+              <li>Uso de guías de ergonomía para reducir fatiga y mareo.</li>
+              <li>Políticas de privacidad claras y cifrado de datos sensibles.</li>
+              <li>Promover estándares abiertos para contenido y dispositivos.</li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="futuro" aria-labelledby="futuro-title">
+          <h2 id="futuro-title">Tendencias y futuro</h2>
+
+          <p>
+            El futuro de la RV está ligado a varias tecnologías complementarias:
+          </p>
+          <ul>
+            <li><strong>Realidad Mixta (RM):</strong> Integración de elementos digitales y realidad física (MR).</li>
+            <li><strong>5G y computación en la nube:</strong> Reducción de la latencia y procesado remoto para dispositivos ligeros.</li>
+            <li><strong>Haptics avanzados:</strong> Mejores dispositivos táctiles que simulen texturas y fuerzas.</li>
+            <li><strong>IA y contenido procedural:</strong> Mundos adaptativos que respondan al usuario en tiempo real.</li>
+          </ul>
+
+          <div class="table-wrap" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr><th>Área</th><th>Impacto próximo (5 años)</th><th>Ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Salud</td><td>Alto</td><td>Simuladores quirúrgicos avanzados</td></tr>
+                <tr><td>Educación</td><td>Alto</td><td>Laboratorios virtuales accesibles</td></tr>
+                <tr><td>Industria</td><td>Medio</td><td>Entrenamiento y pruebas de procesos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer style="margin-top:18px;">
+          <p>Crédito del proyecto: <strong>Estefany Esmeralda Hernández Martínez 🌸</strong></p>
+          <p>Este documento es una versión ampliada y estilizada para fines educativos.</p>
+        </footer>
+      </article>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar fade-in" aria-label="Información complementaria">
+        <h4>Recursos rápidos</h4>
+        <div class="mini">
+          <span class="badge">Recomendado</span>
+          <p style="margin:8px 0 10px 0">Enlaces y recursos útiles para seguir aprendiendo sobre RV.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <a class="cta" href="https://unity.com/" target="_blank" rel="noopener">Unity (motor gráfico)</a>
+          <a class="cta" href="https://www.unrealengine.com/" style="background: linear-gradient(90deg,#b87de7,#ff9ac6);" target="_blank" rel="noopener">Unreal Engine</a>
+        </div>
+
+        <h4 style="margin-top:14px;">Consejos para comenzar</h4>
+        <ol style="padding-left:16px;color:#444">
+          <li>Explora demos gratuitas para entender la experiencia.</li>
+          <li>Lee guías de ergonomía para diseñadores VR.</li>
+          <li>Prueba SDKs de controladores antes de comprar hardware.</li>
+        </ol>
+
+        <h4 style="margin-top:12px;">Vídeos recomendados</h4>
+        <ul style="padding-left:16px">
+          <li><a href="https://www.youtube.com/watch?v=Jc9UuXb4mRM" target="_blank" rel="noopener">Introducción a la RV (YouTube)</a></li>
+          <li><a href="https://www.youtube.com/watch?v=53u6G8iPYCs" target="_blank" rel="noopener">Cómo funcionan los visores VR</a></li>
+        </ul>
+
+        <div style="margin-top:12px">
+          <button class="cta" id="downloadSummary" onclick="downloadResumen()" style="width:100%;text-align:center">Descargar resumen (TXT)</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="toTop" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <footer>
+      <p>© Proyecto educativo — Estefany Esmeralda Hernández Martínez 🌸 — Elaborado con estilo femenino y contenido ampliado.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Botón: descargar resumen rápido como archivo txt
+    function downloadResumen(){
+      const contenido = [
+        "La Realidad Virtual - Resumen",
+        "Proyecto de Estefany Esmeralda Hernández Martínez 🌸",
+        "",
+        "¿Qué es?: La RV crea entornos inmersivos mediante visores, sensores y software.",
+        "Aplicaciones: Medicina, educación, industria, entretenimiento, arquitectura.",
+        "Desafíos: Costo, latencia, privacidad, necesidad de contenido de calidad.",
+        "Tendencias: RM, 5G, haptics avanzados, IA procedural."
+      ].join("\\n");
+
+      const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'resumen_realidad_virtual.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Pequeño efecto: resaltar link activo del toc según scroll
+    const sections = document.querySelectorAll('main article.card section, main article.card > h2');
+    const tocLinks = document.querySelectorAll('nav.toc a');
+
+    function onScroll(){
+      const fromTop = window.scrollY + 120;
+      let currentId = null;
+      document.querySelectorAll('main article.card section').forEach(sec=>{
+        if(sec.offsetTop <= fromTop) currentId = sec.id;
+      });
+      if(!currentId){
+        // fallback: definicion
+        currentId = 'definicion';
+      }
+      tocLinks.forEach(a => {
+        a.style.opacity = (a.getAttribute('href') === '#'+currentId) ? '1' : '0.7';
+        a.style.transform = (a.getAttribute('href') === '#'+currentId) ? 'translateY(-3px)' : 'none';
+      });
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // Pequeña animación inicial
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-in').forEach((el, i) => {
+        el.style.animationDelay = (i * 80) + 'ms';
+      })
+    });
+  </script>
+</body>
+</html>
